@@ -4,18 +4,19 @@
   "version": "1.0.0",
   "description": "Tunneled only: runtime patch of AFC `restore_pos`, so a tool change no longer re-applies the saved X/Y.",
   "author": "pappicio",
-  "repository": "https://github.com/pappicio/oc-afc-restore-patch",
-  "tunneled": true,
-  "soc": false,
+  "homepage": "https://github.com/pappicio/oc-afc-restore-patch",
+  "klippy_extras": [
+    "oc_afc_restore_patch.py"
+  ],
+  "restart": [
+    "klipper"
+  ],
   "scripts": {
     "install": "install.sh",
     "update": "update.sh",
     "uninstall": "uninstall.sh"
   },
-  "restart": [
-    "klipper"
-  ],
-  "klippy_extras": [
-    "oc_afc_restore_patch.py"
-  ]
+  "requires": {
+    "modes": ["sbc"]
+  }
 }

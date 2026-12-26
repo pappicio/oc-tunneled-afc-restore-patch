@@ -2,6 +2,9 @@
 
 Tunneled only: runtime patch of AFC `restore_pos`, so a tool change no longer re-applies the saved X/Y.
 
+> **Disclaimer:** use this plugin at your own risk. The author takes no responsibility for any damage to the printer,
+> to prints, to property or to people caused by using it.
+
 **Tunneled mode only** (`"tunneled": true`, `"soc": false` in `opencreator-plugin.json`): it runs on the SBC that hosts Klipper and Moonraker.
 
 Loads as a Klipper extra (`[oc_afc_restore_patch]`) and, on `klippy:connect`, wraps AFC's `restore_pos`.

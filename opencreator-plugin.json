@@ -1,7 +1,7 @@
 {
   "id": "oc-tunneled-afc-restore-patch",
   "name": "OpenCreator AFC Restore Patch",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Tunneled only: runtime patch of AFC `restore_pos`, so a tool change no longer re-applies the saved X/Y.",
   "author": "pappicio",
   "homepage": "https://github.com/pappicio/oc-afc-restore-patch",

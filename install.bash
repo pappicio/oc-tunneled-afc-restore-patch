@@ -18,6 +18,6 @@ remove_legacy_c5_patch_manager
 [ -d "$REPO/.git" ] || { echo "ERROR: repository not found: $REPO (this plugin is for the SBC in tunneled mode)" >&2; exit 1; }
 [ -f "$CONFIG_DIR/$MAIN_CFG" ] || { echo "ERROR: $CONFIG_DIR/$MAIN_CFG not found" >&2; exit 1; }
 
-run_as_owner python3 "$SCRIPT_DIR/scripts/cfgtool.py" add-section "$CONFIG_DIR/my-printer.cfg" "$SECTION" "$OC_ID"
-run_as_owner python3 "$SCRIPT_DIR/scripts/cfgtool.py" ensure-include "$CONFIG_DIR/printer.cfg" my-printer.cfg "$OC_ID"
+# The section is in config/, linked by oc-plugin: the one of the versions before leaves my-printer.cfg
+run_as_owner python3 "$SCRIPT_DIR/scripts/move_sections.py" "$CONFIG_DIR/my-printer.cfg" "$OC_ID" "$SECTION"
 echo "$OC_ID installed."

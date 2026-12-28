@@ -12,10 +12,10 @@ Loads as a Klipper extra (`[oc_afc_restore_patch]`) and, on `klippy:connect`, wr
 ## What install does
 - Links `oc_afc_restore_patch.py` into `~/klipper/klippy/extras/` and hides it from git status (`.git/info/exclude`).
 - Adds a `klipper.service` drop-in (`oc-afc-restore-patch.conf`) that restores the link at every start, in case an update removed it.
-- Adds an empty `[oc_afc_restore_patch]` section to `~/printer_data/config/my-printer.cfg` and makes sure `[include my-printer.cfg]` is in `printer.cfg`. Files are backed up before any change.
+- Has its section, `[oc_afc_restore_patch]`, in `config/oc_afc_restore_patch.cfg`, that `oc-plugin` links into the Klipper config. Until 1.0.3 it was in `my-printer.cfg`: the update takes it away from there, after a backup.
 - Restarts `klipper`.
 
-Uninstall reverses exactly that (the shared `[include my-printer.cfg]` line stays).
+Uninstalling, or disabling it, takes module and section away together.
 
 Needs the `AFC` Klipper object. If the old combined `oc_c5_patches` is installed, uninstall it first: the installer refuses otherwise.
 
@@ -36,7 +36,7 @@ machines, and installs the missing ones:
 
 For itself, this plugin also installs or checks:
 
-- its section in `my-printer.cfg`
+- its section, in its own Klipper config
 
 - **At install** it asks the IP address of the Creator (suggested when `opencreatorsoc.local` answers), user `[opencreator]`,
   SSH port `[22]` and password.

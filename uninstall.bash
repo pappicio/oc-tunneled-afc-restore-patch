@@ -13,5 +13,5 @@ MAIN_CFG="printer.cfg"
 CFG_FILE="my-printer.cfg"
 SECTION="oc_afc_restore_patch"
 
-[ ! -f "$CONFIG_DIR/$CFG_FILE" ] || run_as_owner python3 "$SCRIPT_DIR/scripts/cfgtool.py" remove-section "$CONFIG_DIR/$CFG_FILE" "$SECTION" "$OC_ID"
-echo "$OC_ID removed. The shared [include my-printer.cfg] line was left in place."
+[ ! -f "$CONFIG_DIR/$CFG_FILE" ] || run_as_owner python3 "$SCRIPT_DIR/scripts/move_sections.py" "$CONFIG_DIR/$CFG_FILE" "$OC_ID" "$SECTION"
+echo "$OC_ID removed."

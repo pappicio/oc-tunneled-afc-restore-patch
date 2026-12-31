@@ -5,6 +5,6 @@ if [ -d /usr/data/opencreator ]; then
     exit 1
 fi
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-# Other side (SoC / SBC), mDNS, API Server and Mode Monitor: asks, and installs only what is missing. Never fatal.
+# Other side (SoC / SBC), API Server and Mode Monitor: asks, and installs only what is missing. Never fatal.
 sh "$SCRIPT_DIR/scripts/oc-peer.sh" sbc || true
 exec /bin/bash "$SCRIPT_DIR/install.bash" "$@"

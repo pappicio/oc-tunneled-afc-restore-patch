@@ -2,7 +2,7 @@
   "id": "oc-tunneled-afc-restore-patch",
   "name": "OpenCreator AFC Restore Patch",
   "version": "1.2.1",
-  "description": "Tool changes with AFC: after the new head is picked up, the carriage does not go back to the X/Y saved before the change; the print's next move takes it where it has to go. Speed, feed rate and flow factors and absolute/relative modes are still restored. Pause, resume and errors are not changed.",
+  "description": "Tool changes with AFC: after the new head is picked up, the carriage does not go back to the X/Y saved before the change; the print's next move takes it where it has to go. Speed, feed rate and flow factors and absolute/relative modes are still restored. Pause, resume and errors are not changed. Provided as is, without any warranty: the author accepts no liability of any kind for any damage. Whoever installs or uses it does so at their own risk and under their own full responsibility.",
   "author": "pappicio",
   "homepage": "https://github.com/pappicio/oc-tunneled-afc-restore-patch",
   "klippy_extras": [

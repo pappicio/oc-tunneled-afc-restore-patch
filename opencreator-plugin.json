@@ -1,10 +1,10 @@
 {
   "id": "oc-tunneled-afc-restore-patch",
   "name": "OpenCreator AFC Restore Patch",
-  "version": "1.2.0",
-  "description": "Tunneled only: runtime patch of AFC `restore_pos`, so a tool change no longer re-applies the saved X/Y.",
+  "version": "1.2.1",
+  "description": "Tool changes with AFC: after the new head is picked up, the carriage does not go back to the X/Y saved before the change; the print's next move takes it where it has to go. Speed, feed rate and flow factors and absolute/relative modes are still restored. Pause, resume and errors are not changed.",
   "author": "pappicio",
-  "homepage": "https://github.com/pappicio/oc-afc-restore-patch",
+  "homepage": "https://github.com/pappicio/oc-tunneled-afc-restore-patch",
   "klippy_extras": [
     "oc_afc_restore_patch.py"
   ],
@@ -18,7 +18,12 @@
     "uninstall": "uninstall.sh"
   },
   "requires": {
-    "models": ["Creator5", "Creator5Pro"],
-    "modes": ["sbc"]
+    "models": [
+      "Creator5",
+      "Creator5Pro"
+    ],
+    "modes": [
+      "sbc"
+    ]
   }
 }

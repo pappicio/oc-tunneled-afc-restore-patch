@@ -1,25 +1,48 @@
-# OpenCreator AFC Restore Patch
+# AFC Restore Patch (tunneled)
 
-Tunneled only: runtime patch of AFC `restore_pos`, so a tool change no longer re-applies the saved X/Y.
+Tool changes with AFC: after the new head is picked up, the carriage does not go back to the X/Y saved before the change; the print's next move takes it where it has to go. Speed, feed rate and flow factors and absolute/relative modes are still restored. Pause, resume and errors are not changed.
 
 > **Disclaimer:** use this plugin at your own risk. The author takes no responsibility for any damage to the printer,
 > to prints, to property or to people caused by using it.
 
-**Tunneled mode only** (`"tunneled": true`, `"soc": false` in `opencreator-plugin.json`): it runs on the SBC that hosts Klipper and Moonraker.
+```sh
+oc-plugin install https://github.com/pappicio/oc-tunneled-afc-restore-patch
+```
 
-Loads as a Klipper extra (`[oc_afc_restore_patch]`) and, on `klippy:connect`, wraps AFC's `restore_pos`.
+It is installed **on the SBC** and works in **tunneled mode**, where Klipper and Moonraker run on the SBC. In SoC mode they run on the printer: there the same is done by [oc-afc-restore-patch](https://github.com/pappicio/oc-afc-restore-patch). With both modes in use, install both.
+
+## What it does
+
+At a tool change AFC saves where the head was, changes head, and goes back to that point before the print goes on. The slicer
+then sends its own move to the next point, so the trip back is done for nothing, over the print.
+
+| After a tool change | Without the plugin | With the plugin |
+|---|---|---|
+| X/Y position before the change | goes back there | **does not**: the next move of the print starts from the docks |
+| Z height before the change | goes back there | **does not**: the next move of the print sets it |
+| Speed, speed factor (M220), flow factor (M221) | restored | restored |
+| Absolute / relative coordinates and extrusion | restored | restored |
+| Offsets of the new head | kept | kept |
+
+Only this return is changed (`restore_pos` of AFC, when it is called with the offsets of a new head). Pause, resume, load, unload
+and the recovery after an error go back to their position as always.
+
+**What the print file must have.** The head stays where the change ended until the file moves it: after each tool change the
+file must send X, Y and Z again, as slicers normally do. Extrusion must be relative (`M83`, OrcaSlicer's default): the plugin does not correct the E position after the purge. Hand-written G-code that counts on AFC to go back should
+not be used with this plugin.
+
+Nothing is written in AFC's files: the function is replaced in memory when Klipper starts.
+
+Needs the `AFC` object of OpenCreator's Klipper.
 
 ## What install does
-- Links `oc_afc_restore_patch.py` into `~/klipper/klippy/extras/` and hides it from git status (`.git/info/exclude`).
-- Adds a `klipper.service` drop-in (`oc-afc-restore-patch.conf`) that restores the link at every start, in case an update removed it.
-- Has its section, `[oc_afc_restore_patch]`, in `config/oc_afc_restore_patch.cfg`, that `oc-plugin` links into the Klipper config. Until 1.0.3 it was in `my-printer.cfg`: the update takes it away from there, after a backup.
-- Restarts `klipper`.
 
-Uninstalling, or disabling it, takes module and section away together.
+- `oc-plugin` links `oc_afc_restore_patch.py` into Klipper, and puts the link back at every start.
+- Its section `[oc_afc_restore_patch]` is in `config/oc_afc_restore_patch.cfg`, linked into the Klipper config: nothing is written in `printer.cfg` or `my-printer.cfg`.
+- Older versions had the section in `my-printer.cfg`: it is taken away from there, after a backup.
+- Restarts Klipper.
 
-Needs the `AFC` Klipper object. If the old combined `oc_c5_patches` is installed, uninstall it first: the installer refuses otherwise.
-
-All paths come from the installing user's `$HOME`. Set `OC_NO_RESTART=1` to skip the service restart.
+Disabling or removing the plugin takes all of it away, and the printer works as before.
 
 ## What it installs or checks
 
